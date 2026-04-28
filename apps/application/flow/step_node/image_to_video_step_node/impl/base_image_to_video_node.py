@@ -150,7 +150,7 @@ class BaseImageToVideoNode(IImageToVideoNode):
                     return chat_record.get_ai_message()
                 image_list = val['image_list']
                 return AIMessage(content=[
-                    *[{'type': 'image_url', 'image_url': {'url': f'{file_url}'}} for file_url in image_list]
+                    *[{'type': 'image_url', 'image_url': {'url': file_url.get('url')}} for file_url in image_list]
                 ])
         return chat_record.get_ai_message()
 
